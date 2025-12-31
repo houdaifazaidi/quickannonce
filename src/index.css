@@ -1,0 +1,34 @@
+:root {
+  --primary: #1f6feb;
+  --primary-dark: #1557c2;
+  --bg: #f7f9fc;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #10b981;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.container { width: min(1200px, 92%); margin: 0 auto; }
+
+/* Header */
+.header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; padding: 14px 0; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-logo { width: 36px; height: 36px; background: var(--primary); color: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.brand-name { font-weight: 700; color: var(--text); font-size: 1.2rem; }
+.nav { display: flex; gap: 20px; align-items: center; }
+.nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+
+/* Forms */
+.login-container { height: 85vh; display: flex; align-items: center; justify-content: center; }
+.login-card { background: white; padding: 40px; border-radius: 20px; border: 1px solid var(--border); width: 100%; max-width: 450px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+.input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 15px; outline: none; transition: 0.2s; }
+.input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.1); }
+.btn-primary { background: var(--primary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; padding: 14px; transition: 0.2s; }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); padding: 10px 20px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+.test-accounts { background: #f8fafc; padding: 20px; border-radius: 15px; border: 1px solid var(--border); margin-top: 20px; }
