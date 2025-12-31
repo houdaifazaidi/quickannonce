@@ -1,8 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  items: JSON.parse(localStorage.getItem('ads')) || [],
-  filters: { keyword: '', category: '', typeAnnonce: '', minPrice: 0, maxPrice: 1000000 }
+  items: JSON.parse(localStorage.getItem('ads')) || [
+    { id: '1', titre: 'iPhone 15 Pro', description: 'Comme neuf', prix: 950, categorieId: 'Électronique', userId: '2', etat: 'acceptee', datePoster: new Date().toISOString() },
+    { id: '2', titre: 'Velo Route', description: 'Carbone', prix: 1200, categorieId: 'Loisirs', userId: '2', etat: 'en attente', datePoster: new Date().toISOString() }
+  ],
+  filters: { keyword: '', category: '', minPrice: 0, maxPrice: 1000000 }
 };
 
 const adsSlice = createSlice({
@@ -18,6 +21,7 @@ const adsSlice = createSlice({
       if (ad) ad.etat = action.payload.etat;
       localStorage.setItem('ads', JSON.stringify(state.items));
     },
+    // US6: Cascade delete ads for a specific user
     deleteAnnoncesByUser: (state, action) => {
       state.items = state.items.filter(ad => ad.userId !== action.payload);
       localStorage.setItem('ads', JSON.stringify(state.items));
@@ -29,7 +33,6 @@ const adsSlice = createSlice({
 });
 
 export const { addAnnonce, updateEtat, deleteAnnoncesByUser, setFilters } = adsSlice.actions;
-
 export const selectFilteredAds = (state) => {
   const { items, filters } = state.ads;
   return items.filter(ad => 
@@ -38,5 +41,4 @@ export const selectFilteredAds = (state) => {
     ad.prix >= filters.minPrice && ad.prix <= filters.maxPrice
   );
 };
-
 export default adsSlice.reducer;

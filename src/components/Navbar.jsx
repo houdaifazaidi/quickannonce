@@ -7,6 +7,11 @@ export default function Navbar() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate('/connexion');
+  };
+
   return (
     <header className="header">
       <div className="container header-inner">
@@ -14,19 +19,25 @@ export default function Navbar() {
           <div className="brand-logo">Q</div>
           <span className="brand-name">QuickAnnonces</span>
         </Link>
+        
         <nav className="nav">
           <Link to="/">Accueil</Link>
           <Link to="/recherche">Rechercher</Link>
-          {user?.role === 'admin' && <Link to="/admin">Admin</Link>}
+          
+          {user?.role === 'admin' && (
+            <Link to="/admin" style={{color: 'var(--accent)', fontWeight: 'bold'}}>Panel Admin</Link>
+          )}
+
           {user ? (
-            <>
-              <Link to="/publier" className="btn-primary" style={{padding: '10px 20px'}}>Publier</Link>
-              <button onClick={() => { dispatch(logout()); navigate('/'); }} className="btn-ghost">Déconnexion</button>
-            </>
+            <div style={{display: 'flex', gap: '15px', alignItems: 'center'}}>
+              <Link to="/publier" className="btn-primary" style={{padding: '8px 16px', width: 'auto'}}>Vendre</Link>
+              <span style={{fontSize: '0.9rem', color: 'var(--muted)'}}>Salut, {user.prenom}</span>
+              <button onClick={handleLogout} className="btn-ghost" style={{padding: '6px 12px'}}>Déconnexion</button>
+            </div>
           ) : (
             <div style={{display: 'flex', gap: '15px', alignItems: 'center'}}>
               <Link to="/connexion">Connexion</Link>
-              <Link to="/inscription" className="btn-primary" style={{padding: '10px 20px'}}>S'inscrire</Link>
+              <Link to="/inscription" className="btn-primary" style={{padding: '8px 16px', width: 'auto'}}>S'inscrire</Link>
             </div>
           )}
         </nav>
