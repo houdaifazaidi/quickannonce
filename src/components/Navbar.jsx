@@ -21,24 +21,24 @@ export default function Navbar() {
         </Link>
         
         <nav className="nav">
-          <Link to="/">Accueil</Link>
-          <Link to="/recherche">Rechercher</Link>
+          <Link to="/" style={{fontWeight: '500'}}>Accueil</Link>
+          <Link to="/recherche" style={{fontWeight: '500'}}>Rechercher</Link>
           
           {user?.role === 'admin' && (
-            <Link to="/admin" style={{color: 'var(--accent)', fontWeight: 'bold'}}>Panel Admin</Link>
+            <Link to="/admin" style={{color: 'var(--danger)', fontWeight: '700', padding: '6px 12px', background: 'var(--danger-light)', borderRadius: 'var(--radius)'}}>🛡️ Admin</Link>
           )}
 
           {user ? (
-            <div style={{display: 'flex', gap: '15px', alignItems: 'center'}}>
-              <Link to="/publier" className="btn-primary" style={{padding: '8px 16px', width: 'auto'}}>Vendre</Link>
-              <Link to="/mes-annonces">Mes annonces</Link>
-              <span style={{fontSize: '0.9rem', color: 'var(--muted)'}}>Salut, {user.prenom}</span>
-              <button onClick={handleLogout} className="btn-ghost" style={{padding: '6px 12px'}}>Déconnexion</button>
+            <div style={{display: 'flex', gap: '12px', alignItems: 'center', marginLeft: 'auto'}}>
+              <Link to="/publier" className="btn-primary" style={{padding: '8px 16px', width: 'auto', fontSize: '0.9rem', color: 'white'}}>+ Poster annonce</Link>
+              <Link to="/mes-annonces" style={{fontWeight: '500', color: 'var(--text-light)'}}>Mes annonces</Link>
+              <div style={{width: '32px', height: '32px', background: 'var(--primary-light)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary)', fontWeight: '700', fontSize: '0.85rem'}}>{user.prenom.charAt(0).toUpperCase()}</div>
+              <button onClick={handleLogout} className="btn-ghost" style={{padding: '6px 12px', fontSize: '0.9rem', whiteSpace: 'nowrap'}}>Déconnexion</button>
             </div>
           ) : (
-            <div style={{display: 'flex', gap: '15px', alignItems: 'center'}}>
-              <Link to="/connexion">Connexion</Link>
-              <Link to="/inscription" className="btn-primary" style={{padding: '8px 16px', width: 'auto'}}>S'inscrire</Link>
+            <div style={{display: 'flex', gap: '12px', alignItems: 'center', marginLeft: 'auto'}}>
+              <Link to="/connexion" style={{fontWeight: '500', color: 'var(--text-light)', padding: '8px 12px'}}>Connexion</Link>
+              <Link to="/inscription" className="btn-primary" style={{padding: '8px 16px', width: 'auto', fontSize: '0.9rem'}}>S'inscrire</Link>
             </div>
           )}
         </nav>
