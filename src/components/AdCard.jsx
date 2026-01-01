@@ -4,8 +4,16 @@ export default function AdCard({ ad }) {
   return (
     <Link to={`/annonce/${ad.id}`} style={{textDecoration: 'none', color: 'inherit'}}>
       <div className="card">
-        <div className="card-img" style={{height: '180px', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-          📷
+        <div className="card-img" style={{height: '180px', background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden'}}>
+          {ad.image ? (
+            <img 
+              src={ad.image} 
+              alt={ad.titre}
+              style={{width: '100%', height: '100%', objectFit: 'cover'}}
+            />
+          ) : (
+            <span style={{fontSize: '3rem'}}>📷</span>
+          )}
         </div>
         <div className="card-body" style={{padding: '16px'}}>
           <div style={{color: 'var(--primary)', fontWeight: 'bold', fontSize: '1.2rem'}}>{ad.prix} €</div>

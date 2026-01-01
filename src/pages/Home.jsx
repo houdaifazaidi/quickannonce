@@ -1,8 +1,9 @@
 import { useSelector } from 'react-redux';
+import { selectAcceptedAds } from '../features/ads/adsSlice';
 import AdCard from '../components/AdCard';
 
 export default function Home() {
-  const ads = useSelector(state => state.ads.items.filter(a => a.etat === 'acceptee'));
+  const ads = useSelector(selectAcceptedAds);
 
   return (
     <div className="container" style={{padding: '40px 0'}}>
